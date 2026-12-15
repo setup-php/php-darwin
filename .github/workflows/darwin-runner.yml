@@ -2,7 +2,7 @@ name: Ephemeral PHP Darwin runner
 run-name: Darwin runner ${{ inputs.pool || 'validation' }}
 on:
   push:
-    branches: [feature/ephemeral-runner-pool]
+    branches: [feature/managed-release-runners]
     paths: [.github/workflows/darwin-runner.yml, scripts/runners/serve.py]
   workflow_dispatch:
     inputs:
@@ -20,14 +20,14 @@ permissions:
 jobs:
   validate:
     if: github.event_name == 'push'
-    runs-on: nscloud-ubuntu-24.04-amd64-2x4
+    runs-on: nscloud-ubuntu-24.04-amd64-16x32
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
       - run: python3 -m py_compile scripts/runners/serve.py
   runner:
-    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/feature/ephemeral-runner-pool'
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/feature/managed-release-runners'
     runs-on: ${{ fromJSON('{"intel15":"macos-15-intel","intel26":"macos-26-intel","arm15":"nscloud-macos-sequoia-stable-arm64-4x7","arm26":"nscloud-macos-tahoe-arm64-4x7"}')[inputs.profile] }}
     timeout-minutes: 360
     environment: ${{ inputs.pool }}
@@ -38,7 +38,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           repository: setup-php/homebrew-php
-          ref: ecc8da3b06d691696774d66ed653b8f382bc0881
+          ref: 31a07811f5a3e0233e492a82446c42424eb6f41f
           path: runner-tools
           sparse-checkout: Scripts
           persist-credentials: false
