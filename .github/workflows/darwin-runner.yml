@@ -38,7 +38,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           repository: setup-php/homebrew-php
-          ref: 31a07811f5a3e0233e492a82446c42424eb6f41f
+          ref: a76df6f5af964a33a50150a4a1c2766a4f82bb83
           path: runner-tools
           sparse-checkout: Scripts
           persist-credentials: false
@@ -49,6 +49,6 @@ jobs:
         env:
           PROFILE: ${{ inputs.profile }}
           POOL: ${{ inputs.pool }}
-          RUNNER_REGISTRATION_TOKEN: ${{ secrets.RUNNER_REGISTRATION_TOKEN }}
+          RUNNER_JIT_CONFIG: ${{ secrets.RUNNER_JIT_CONFIG }}
           PYTHONPATH: ${{ github.workspace }}/runner-tools/Scripts
         run: python scripts/runners/serve.py
